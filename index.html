@@ -2,59 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Rijbi's R-web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5fcde4">
+  <meta name="description" content="A pixel-art birthday game: catch the gifts, blow out the candles, watch the fireworks.">
+  <title>Birthday Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235fcde4'/%3E%3Crect x='1' y='3' width='6' height='4' fill='%23ff8fb1'/%3E%3Crect x='1' y='3' width='6' height='1' fill='%23f4f4f4'/%3E%3Crect x='3' y='1' width='1' height='2' fill='%23feae34'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1 class="center">Rijbi's  R-web</h1>
-  </header>
+<body data-state="builder">
+  <canvas id="scene" aria-hidden="true"></canvas>
 
-  <section class="intro">
-    <h1>Hi, I'm Rijbi</h1>
-    <p>A 10th grade student.</p>
-    <p>I'm 14</p>
-  </section>
+  <div id="ui">
+    <button id="sound" class="btn tiny" type="button" aria-pressed="true">SOUND: ON</button>
 
-  <section class="about-me">
-    <h3>Here am i</h3>
-    <img src="Pics/mypic.png" alt="Rijbi's picture" width="430" height="330">
-    <p>Check out my <a href="https://www.facebook.com/abdurrahim.rijbi?mibextid=ZbWKwL">Facebook profile</a>.</p>
-  </section>
+    <!-- Make your own -->
+    <section class="screen on" data-screen="builder" aria-label="Create a birthday wish">
+      <h1 class="logo" data-rainbow="BIRTHDAY|QUEST"></h1>
+      <p class="tag">A MINI GAME FOR YOUR FRIEND'S BIRTHDAY</p>
+      <form class="box form" id="form" autocomplete="off" novalidate>
+        <label for="f-to">FOR WHO?</label>
+        <input id="f-to" name="to" maxlength="20" placeholder="Friend's name" required>
+        <label for="f-from">FROM (OPTIONAL)</label>
+        <input id="f-from" name="from" maxlength="20" placeholder="Your name">
+        <label for="f-age">NEW AGE (OPTIONAL)</label>
+        <input id="f-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="15">
+        <label for="f-msg">YOUR WISH (OPTIONAL)</label>
+        <textarea id="f-msg" name="msg" maxlength="240" rows="4" placeholder="Write something nice..."></textarea>
+        <div class="row">
+          <button class="btn" type="submit">PLAY IT</button>
+          <button class="btn blue" type="button" id="b-copy">COPY LINK</button>
+        </div>
+        <p class="note" id="b-note" role="status">Everything lives in the link. Nothing is saved on a server.</p>
+      </form>
+    </section>
 
-  <section class="friends">
-    <h3>Friends</h3>
-    <ul class="friend-list">
-      <li>
-        <img src="Pics/shazidpic.jpg" alt="Friend 1 picture" width="50" height="70" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/profile.php?id=100087778471769&mibextid=ZbWKwL">SH AZ ID</a>
-      </li>
-      <li>SH O V O</li>
-      <li>
-        <img src="Pics/nasimpic.jpg" alt="Friend 3 picture" width="50" height="64" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/profile.php?id=100085284273653&mibextid=ZbWKwL">Nasim H.</a>
-      </li>
-      <li>
-        <img src="Pics/nahidpic.jpg" alt="Friend 4 picture" width="50" height="50" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/nahid50000?mibextid=ZbWKwL">Nahid</a>
-      </li>
-      <li>
-        <img src="Pics/alomngirpic.jpg" alt="Friend 5 picture" width="50" height="50" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/profile.php?id=100058630325523&mibextid=ZbWKwL">Alomgir</a>
-      </li>
-      <li>
-        <img src="Pics/akashpic.jpg" alt="Friend 6 picture" width="50" height="50" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/profile.php?id=61556463742872&mibextid=ZbWKwL">Akash</a>
-      </li>
-      <li>
-        <img src="Pics/sayempic.jpg" alt="Friend 7 picture" width="50" height="55" style="margin-right: 10px;">
-        <a href="https://www.facebook.com/profile.php?id=100084844239632&mibextid=ZbWKwL">Sayem</a>
-      </li>
-      </ul>
-  </section>
+    <!-- Title -->
+    <section class="screen" data-screen="title" aria-label="Start screen">
+      <h1 class="logo" data-rainbow="BIRTHDAY|QUEST"></h1>
+      <p class="box small" id="for-line"></p>
+      <button id="start" class="btn big blink" type="button">PRESS START</button>
+      <p class="hint">ARROW KEYS OR DRAG TO MOVE</p>
+    </section>
 
-  <footer>
-    <p>&copy; Rijbi 2024</p>
-  </footer>
+    <!-- Level 1 -->
+    <section class="screen" data-screen="catch" aria-label="Level 1: catch the gifts">
+      <div class="topbar">
+        <div class="box hud">
+          <span>LEVEL 1</span>
+          <span>GIFTS <b id="score">0/10</b></span>
+          <div class="bar" id="bar" aria-hidden="true"></div>
+        </div>
+        <button id="skip" class="btn tiny" type="button">SKIP</button>
+      </div>
+      <div class="box clear" id="clear" hidden>LEVEL CLEAR!</div>
+    </section>
+
+    <!-- Level 2 -->
+    <section class="screen" data-screen="cake" aria-label="Level 2: make a wish">
+      <div class="topbar center">
+        <div class="box dialog">
+          <p class="lvl">LEVEL 2</p>
+          <p id="wish-prompt"></p>
+        </div>
+        <button id="blow" class="btn" type="button">BLOW OUT ALL</button>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section class="screen" data-screen="finale" aria-label="Happy birthday">
+      <div class="banner">
+        <p class="lvl badge" id="lvl"></p>
+        <h1 class="big" id="headline" aria-label="Happy birthday"></h1>
+      </div>
+      <div class="box dialog" id="dialog" role="status">
+        <p id="msg"></p>
+        <p id="sig" class="sig"></p>
+        <i class="more" aria-hidden="true"></i>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="replay">REPLAY</button>
+        <button class="btn blue" type="button" id="copy">COPY LINK</button>
+        <button class="btn green" type="button" id="again">MAKE ONE</button>
+      </div>
+      <p class="note light" id="copy-note" role="status"></p>
+    </section>
+  </div>
+
+  <noscript><p class="box" style="position:fixed;inset:20px;z-index:9">This birthday game needs JavaScript. Please turn it on and reload.</p></noscript>
+  <script src="script.js"></script>
 </body>
 </html>
