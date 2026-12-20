@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f2">
-  <meta name="description" content="A warm birthday wish, made just for you.">
-  <title>Happy Birthday</title>
+  <meta name="description" content="Happy Birthday Nasim">
+  <title>Happy Birthday, Nasim!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
       --muted: #7a6a62;
       --coral: #e86a58;
       --gold: #f2c46d;
-      --sage: #8fb7a1;
       --card: #ffffff;
       --line: #f0e4da;
     }
@@ -43,14 +42,7 @@
         radial-gradient(ellipse 45% 40% at 85% 75%, #fef0c8 0%, transparent 70%),
         radial-gradient(ellipse 30% 30% at 75% 15%, #e8f3ec 0%, transparent 70%);
     }
-    .confetti {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
+    .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .card {
       position: relative;
       z-index: 2;
@@ -80,137 +72,36 @@
       color: var(--ink);
       text-wrap: balance;
     }
-    h1 .name {
-      color: var(--coral);
-      font-style: italic;
-      display: inline-block;
-    }
-    .cake {
-      font-size: 48px;
-      line-height: 1;
-      margin: 18px 0 24px;
-      display: block;
-      filter: saturate(0.9);
-    }
+    h1 .name { color: var(--coral); font-style: italic; }
+    .cake { font-size: 48px; line-height: 1; margin: 18px 0 24px; display: block; }
+    .divider { width: 64px; height: 3px; background: linear-gradient(90deg, var(--coral), var(--gold)); border-radius: 3px; margin: 0 auto 28px; }
     .message {
-      font-size: 1.1rem;
-      line-height: 1.8;
+      font-size: 1.15rem;
+      line-height: 1.9;
       color: #5a4a44;
       max-width: 480px;
       margin: 0 auto 28px;
       white-space: pre-wrap;
     }
-    .from {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin: 0 0 32px;
-      min-height: 1.2em;
-    }
+    .from { font-size: 0.98rem; color: var(--muted); margin: 0 0 32px; }
     .from span { color: var(--ink); font-weight: 500; }
-    .divider {
-      width: 64px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--coral), var(--gold));
-      border-radius: 3px;
-      margin: 0 auto 28px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
     .btn {
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
-      padding: 14px 26px;
+      padding: 14px 28px;
       border-radius: 999px;
-      border: 1.5px solid transparent;
+      border: none;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:active { transform: translateY(0); }
-    .btn:focus-visible { outline: 3px solid #f7c9be; outline-offset: 2px; }
-    .btn-primary {
       background: var(--coral);
       color: #fff;
       box-shadow: 0 6px 18px rgba(232, 106, 88, 0.25);
+      transition: transform 0.12s ease, background 0.2s;
     }
-    .btn-primary:hover { background: #db5c4a; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: #eadcd2;
-    }
-    .btn-ghost:hover { background: #fdf5ef; }
-
-    /* personalize panel */
-    .panel {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      text-align: left;
-      display: none;
-    }
-    .panel.open { display: block; }
-    .panel h2 {
-      font-family: "DM Serif Display", Georgia, serif;
-      font-weight: 400;
-      font-size: 1.4rem;
-      margin: 0 0 16px;
-      text-align: center;
-      color: var(--ink);
-    }
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .field input, .field textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 0.95rem;
-      color: var(--ink);
-      background: #fffaf7;
-      border: 1px solid #eadcd2;
-      border-radius: 12px;
-      padding: 12px 14px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .field input:focus, .field textarea:focus {
-      border-color: #e8b8a8;
-      box-shadow: 0 0 0 3px #fdeee8;
-    }
-    .field textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
-    .panel-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-    .note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin: 14px 0 0;
-      min-height: 1.2em;
-    }
-    .footer {
-      margin-top: 28px;
-      font-size: 0.75rem;
-      color: #b5a8a0;
-      letter-spacing: 0.04em;
-    }
-
+    .btn:hover { transform: translateY(-2px); background: #db5c4a; }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 3px solid #f7c9be; outline-offset: 2px; }
+    .footer { margin-top: 28px; font-size: 0.75rem; color: #b5a8a0; letter-spacing: 0.04em; }
     @media (max-width: 520px) {
       .card { padding: 36px 22px 30px; border-radius: 22px; }
       .cake { font-size: 40px; }
@@ -227,118 +118,18 @@
 
   <main class="card">
     <p class="eyebrow">A little something for you</p>
-    <h1>Happy Birthday<span id="name-wrap">, <span class="name" id="name">Friend</span></span>!</h1>
+    <h1>Happy Birthday, <span class="name">Nasim</span>!</h1>
     <span class="cake" role="img" aria-label="Birthday cake">&#127874;</span>
     <div class="divider" aria-hidden="true"></div>
-    <p class="message" id="message">Wishing you a day filled with love, laughter, and all the little things that make you happiest. May this year bring you closer to your dreams and surround you with joy.</p>
-    <p class="from" id="from-line"></p>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="btn-celebrate" type="button">Celebrate &#127881;</button>
-      <button class="btn btn-ghost" id="btn-personalize" type="button" aria-expanded="false" aria-controls="panel">Personalize</button>
-    </div>
-
-    <section class="panel" id="panel" aria-label="Personalize this wish">
-      <h2>Make it yours</h2>
-      <div class="field">
-        <label for="in-name">Their name</label>
-        <input id="in-name" type="text" maxlength="40" placeholder="e.g. Alex">
-      </div>
-      <div class="field">
-        <label for="in-from">From (optional)</label>
-        <input id="in-from" type="text" maxlength="40" placeholder="Your name">
-      </div>
-      <div class="field">
-        <label for="in-msg">Your message</label>
-        <textarea id="in-msg" maxlength="300" placeholder="Write your wish..."></textarea>
-      </div>
-      <div class="panel-actions">
-        <button class="btn btn-primary" id="btn-apply" type="button">Show wish</button>
-        <button class="btn btn-ghost" id="btn-copy" type="button">Copy link</button>
-      </div>
-      <p class="note" id="note" role="status"></p>
-    </section>
-
+    <p class="message">happy birthday and 2 word English for u
+fuck u🖕</p>
+    <p class="from">With love, <span>Rizvi</span></p>
+    <button class="btn" id="btn-celebrate" type="button">Celebrate &#127881;</button>
     <p class="footer">Made with care</p>
   </main>
+
   <script>
     (function () {
-      var defaults = {
-        name: 'Friend',
-        from: '',
-        msg: "Wishing you a day filled with love, laughter, and all the little things that make you happiest. May this year bring you closer to your dreams and surround you with joy."
-      };
-
-      function readParams() {
-        var p = new URLSearchParams(window.location.search);
-        return {
-          name: (p.get('to') || p.get('name') || defaults.name).trim().slice(0, 40) || defaults.name,
-          from: (p.get('from') || defaults.from).trim().slice(0, 40),
-          msg: (p.get('msg') || defaults.msg).trim().slice(0, 300) || defaults.msg
-        };
-      }
-
-      var data = readParams();
-      var nameEl = document.getElementById('name');
-      var fromLine = document.getElementById('from-line');
-      var msgEl = document.getElementById('message');
-      var panel = document.getElementById('panel');
-      var note = document.getElementById('note');
-
-      function render() {
-        nameEl.textContent = data.name;
-        msgEl.textContent = data.msg;
-        fromLine.innerHTML = data.from ? 'With love, <span></span>' : '';
-        if (data.from) fromLine.querySelector('span').textContent = data.from;
-        document.title = 'Happy Birthday, ' + data.name + '!';
-      }
-      render();
-
-      // prefill form
-      document.getElementById('in-name').value = data.name === defaults.name ? '' : data.name;
-      document.getElementById('in-from').value = data.from;
-      document.getElementById('in-msg').value = data.msg === defaults.msg ? '' : data.msg;
-
-      // personalize toggle
-      var toggle = document.getElementById('btn-personalize');
-      toggle.addEventListener('click', function () {
-        var open = panel.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) document.getElementById('in-name').focus();
-      });
-
-      // apply
-      document.getElementById('btn-apply').addEventListener('click', function () {
-        data.name = document.getElementById('in-name').value.trim().slice(0, 40) || defaults.name;
-        data.from = document.getElementById('in-from').value.trim().slice(0, 40);
-        data.msg = document.getElementById('in-msg').value.trim().slice(0, 300) || defaults.msg;
-        render();
-        burst(120);
-        note.textContent = 'Wish updated.';
-      });
-
-      // copy link
-      document.getElementById('btn-copy').addEventListener('click', async function () {
-        var url = new URL(window.location.href);
-        url.search = '';
-        url.searchParams.set('to', data.name);
-        if (data.from) url.searchParams.set('from', data.from);
-        if (data.msg !== defaults.msg) url.searchParams.set('msg', data.msg);
-        var link = url.toString();
-        try {
-          await navigator.clipboard.writeText(link);
-          note.textContent = 'Link copied!';
-        } catch (e) {
-          var ta = document.createElement('textarea');
-          ta.value = link; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); note.textContent = 'Link copied!'; }
-          catch (err) { note.textContent = 'Could not copy. Copy from the address bar.'; }
-          document.body.removeChild(ta);
-        }
-      });
-
-      // confetti
       var canvas = document.getElementById('confetti');
       var ctx = canvas.getContext('2d');
       var pieces = [];
@@ -380,35 +171,23 @@
         ctx.clearRect(0, 0, w, h);
         for (var i = pieces.length - 1; i >= 0; i--) {
           var p = pieces[i];
-          p.vy += 0.12;
-          p.vx *= 0.99;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          p.life -= p.decay;
+          p.vy += 0.12; p.vx *= 0.99;
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
           if (p.life <= 0 || p.y > h + 20) { pieces.splice(i, 1); continue; }
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           ctx.globalAlpha = Math.max(p.life, 0);
           ctx.fillStyle = p.color;
-          if (p.shape === 'rect') {
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          } else {
-            ctx.beginPath(); ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2); ctx.fill();
-          }
+          if (p.shape === 'rect') { ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6); }
+          else { ctx.beginPath(); ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2); ctx.fill(); }
           ctx.restore();
         }
-        if (pieces.length > 0) { requestAnimationFrame(tick); }
+        if (pieces.length > 0) requestAnimationFrame(tick);
         else { running = false; ctx.clearRect(0, 0, w, h); }
       }
 
-      document.getElementById('btn-celebrate').addEventListener('click', function () {
-        if (reduce) { note.textContent = '🎉 Wishing you the happiest birthday!'; return; }
-        burst(140);
-      });
-
-      // gentle initial burst
+      document.getElementById('btn-celebrate').addEventListener('click', function () { if (!reduce) burst(140); });
       if (!reduce) setTimeout(function () { burst(70); }, 400);
     })();
   </script>
